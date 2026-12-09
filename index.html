@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hire Kipchumba Ken</title>
+<meta name="claude:search" content="A chatbot page where visitors ask about hiring Kipchumba Ken, a freelance software engineer: services, how to hire, work process, rates and contact details. Looks like a clean messaging app with quick-reply buttons. Similar to a freelancer portfolio inquiry assistant.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f6f3;--surface:#fff;--text:#1d1d1b;--muted:#6b6a65;--accent:#2f6fed;--accent-text:#fff;--border:#e3e1dc;--bot:#eceae4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--surface:#202024;--text:#f0efec;--muted:#9a99a3;--accent:#6c9bff;--accent-text:#0b1020;--border:#33333a;--bot:#2a2a30;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17171a;--surface:#202024;--text:#f0efec;--muted:#9a99a3;--accent:#6c9bff;--accent-text:#0b1020;--border:#33333a;--bot:#2a2a30;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:flex;flex-direction:column;height:100%;max-width:640px;margin:0 auto;background:var(--surface);border-left:1px solid var(--border);border-right:1px solid var(--border)}
+header{padding:16px 18px;border-bottom:1px solid var(--border)}
+header h1{font-size:18px;margin:0}
+header p{margin:2px 0 0;color:var(--muted);font-size:14px}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;word-wrap:break-word}
+.bot{background:var(--bot);align-self:flex-start;border-bottom-left-radius:6px}
+.me{background:var(--accent);color:var(--accent-text);align-self:flex-end;border-bottom-right-radius:6px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px}
+.chip{flex:none;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.bar{display:flex;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--border)}
+input{flex:1;min-width:0;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:12px 16px;font-size:16px}
+input:focus{outline:2px solid var(--accent);border-color:transparent}
+button.send{border:0;background:var(--accent);color:var(--accent-text);border-radius:999px;padding:0 20px;font-size:16px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.wa{display:inline-block;margin-top:10px;background:#25d366;color:#06240f;font-weight:600;font-size:15px;text-decoration:none;padding:9px 18px;border-radius:999px}
+.wa:hover{filter:brightness(.95)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Hire Kipchumba Ken</h1>
+    <p>Freelance software engineer · AI websites · C, C++, JavaScript, Python</p>
+    <a class="wa" href="https://wa.me/254719196103?text=Hi%20Ken%2C%20I%20would%20like%20to%20ask%20about%20a%20website." target="_blank" rel="noopener">WhatsApp me</a>
+  </header>
+  <div id="log" aria-live="polite"></div>
+  <div id="chips"></div>
+  <div class="bar">
+    <input id="inp" type="text" placeholder="Type your question…" autocomplete="off">
+    <button class="send" id="send">Send</button>
+  </div>
+</div>
+<script>
+// ✏️ EDIT THIS: replace with your real company and job details.
+var COMPANY = {
+  name: "Kipchumba Ken",
+  about: "Kipchumba Ken is a junior freelance software engineer with 2 years of experience. He creates websites using artificial intelligence and codes in C, C++, JavaScript and Python.",
+  roles: "AI-powered website creation, web apps, and custom software and programs in C, C++, JavaScript and Python, plus bug fixing and improving existing projects.",
+  apply: "Call or WhatsApp 0719196103, or email kipchumbaken656@gmail.com with a short description of what you need.",
+  process: "1) Tell Ken your idea. 2) A free chat to agree on scope. 3) You get a quote and timeline. 4) Ken builds it and shares progress updates. 5) Delivery and follow-up support.",
+  pay: "Ken offers cheap, affordable websites: personal sites, ecommerce stores and other types, starting from KSh 15,000. WhatsApp him on 0719196103 for exact prices.",
+  location: "Ken works remotely and is available for freelance projects.",
+  contact: "kipchumbaken656@gmail.com or 0719196103"
+};
+
+var log = document.getElementById("log"), inp = document.getElementById("inp"),
+    send = document.getElementById("send"), chips = document.getElementById("chips");
+var history = [], busy = false;
+
+var QUICK = ["Services", "How do I hire Ken?", "Work process", "Rates", "Contact"];
+
+function add(text, who){
+  var d = document.createElement("div");
+  d.className = "msg " + who;
+  d.textContent = text;
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+  return d;
+}
+
+function fallback(q){
+  q = q.toLowerCase();
+  if (/service|skill|offer|what do|build|develop|language|python|javascript|c\+\+|\bai\b|artificial/.test(q)) return "Services: " + COMPANY.roles;
+  if (/hire|apply|start|work with|contact|email|phone|call|reach/.test(q)) return COMPANY.apply;
+  if (/process|step|how long|timeline/.test(q)) return COMPANY.process;
+  if (/pay|price|rate|cost|quote|charge|fee/.test(q)) return COMPANY.pay;
+  if (/where|location|remote|available/.test(q)) return COMPANY.location;
+  if (/about|who|company/.test(q)) return COMPANY.about;
+  return "I’m not sure about that one. Please reach Ken at " + COMPANY.contact + " and he will get back to you.";
+}
+
+function buildPrompt(){
+  var info = "Name: " + COMPANY.name + "\nAbout: " + COMPANY.about + "\nServices: " + COMPANY.roles +
+    "\nHow to hire: " + COMPANY.apply + "\nWork process: " + COMPANY.process +
+    "\nRates: " + COMPANY.pay + "\nAvailability: " + COMPANY.location + "\nContact: " + COMPANY.contact;
+  var rules = "You are the friendly assistant for a freelance software engineer, described below. Answer visitors’ questions about hiring him in 1 to 3 short sentences, using ONLY the facts provided. If the answer is not in the facts, say you don’t know and give his contact details. Never invent prices, skills or promises. Do not use markdown.\n\n" + info;
+  var msgs = history.map(function(m){return {role:m.role, content:m.content};});
+  msgs[0] = {role:"user", content: rules + "\n\nVisitor’s first message: " + msgs[0].content};
+  return msgs;
+}
+
+async function ask(q){
+  if (busy || !q.trim()) return;
+  busy = true; send.disabled = true;
+  add(q, "me"); inp.value = ""; chips.style.display = "none";
+  history.push({role:"user", content:q});
+  var bubble = add("…", "bot"), reply = "";
+  try {
+    var sample = window.claude ? await claude.use("sample") : null;
+    if (!sample) throw new Error("no sample");
+    var res = await sample(buildPrompt(), {cache:false, modelTier:"quick", onText:function(t){ bubble.textContent = t.text; log.scrollTop = log.scrollHeight; }});
+    reply = res.text;
+  } catch (e) {
+    reply = fallback(q);
+  }
+  bubble.textContent = reply;
+  history.push({role:"assistant", content:reply});
+  busy = false; send.disabled = false; inp.focus();
+}
+
+QUICK.forEach(function(t){
+  var b = document.createElement("button");
+  b.className = "chip"; b.textContent = t;
+  b.onclick = function(){ ask(t); };
+  chips.appendChild(b);
+});
+send.onclick = function(){ ask(inp.value); };
+inp.addEventListener("keydown", function(e){ if (e.key === "Enter") ask(inp.value); });
+add("Hi! I’m the assistant for " + COMPANY.name + ", a freelance software engineer. Ask me about his services, how to hire him, or how to get in touch.", "bot");
+</script>
+</body>
+</html>
